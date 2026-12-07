@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import fastify from 'fastify'
 import {
   serializerCompiler,
@@ -9,6 +9,12 @@ import { ProductStatus } from '@/domain/enums/product-status.enum'
 import { createChemicalProductBodySchema } from '@/interfaces/dtos/create-chemical-product.dto'
 import { idParamSchema } from '@/interfaces/dtos/http.dto'
 import { globalErrorHandler } from '@/interfaces/errors/global-error-handler'
+
+vi.mock('@/env', () => ({
+  env: {
+    NODE_ENV: 'test',
+  },
+}))
 
 const productBody = {
   name: 'Metanol',
