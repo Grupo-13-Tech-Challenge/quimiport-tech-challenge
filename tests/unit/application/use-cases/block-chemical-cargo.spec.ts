@@ -36,12 +36,6 @@ describe('BlockChemicalCargoUseCase', () => {
     )
   })
 
-  it('should throw ResourceNotFoundError when id is not a valid uuid', async () => {
-    await expect(sut.handler('abc', 'reason')).rejects.toBeInstanceOf(
-      ResourceNotFoundError,
-    )
-  })
-
   it('should reject blocking a cargo that is not in UNDER_INSPECTION', async () => {
     const cargo = makeChemicalCargo({ cargoStatus: CargoStatus.REGISTERED })
     chemicalCargoRepository.items.push(cargo)

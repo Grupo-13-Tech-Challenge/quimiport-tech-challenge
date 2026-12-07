@@ -30,6 +30,9 @@ export const errorHandlerMap: ErrorHandlerMap = {
   InactiveProductError: (error, __, reply) => {
     return reply.status(409).send({ message: error.message })
   },
+  ProductMustBeCreatedActiveError: (error, __, reply) => {
+    return reply.status(409).send({ message: error.message })
+  },
 }
 
 export const globalErrorHandler = (

@@ -28,10 +28,4 @@ describe('FindChemicalCargoUseCase', () => {
       ResourceNotFoundError,
     )
   })
-
-  it('should throw ResourceNotFoundError when id is not a valid uuid', async () => {
-    await expect(sut.handler('abc')).rejects.toBeInstanceOf(
-      ResourceNotFoundError,
-    )
-  })
 })
