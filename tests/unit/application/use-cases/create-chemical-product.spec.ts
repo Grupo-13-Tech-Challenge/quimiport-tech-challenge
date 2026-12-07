@@ -2,14 +2,19 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { CreateChemicalProductUseCase } from '@/application/use-cases/create-chemical-product'
 import { ProductStatus } from '@/domain/enums/product-status.enum'
 import { ProductMustBeCreatedActiveError } from '@/domain/errors/product-must-be-created-active-error'
-import {
-  createChemicalProductBodySchema,
-  type CreateChemicalProductDTO,
-} from '@/interfaces/dtos/create-chemical-product.dto'
+import { createChemicalProductBodySchema } from '@/interfaces/dtos/create-chemical-product.dto'
 import { InMemoryChemicalProductRepository } from '../../../repositories/in-memory-chemical-product.repository'
 
 function makeCreateChemicalProductBody(
-  override: Partial<CreateChemicalProductDTO> = {},
+  override: {
+    name?: string
+    description?: string
+    chemicalFormula?: string
+    onuNumber?: string
+    riskClass?: string
+    compatibilityGroup?: string
+    productStatus?: string
+  } = {},
 ) {
   return {
     name: 'Hidróxido de Sódio',
@@ -63,7 +68,7 @@ describe('CreateChemicalProductUseCase', () => {
   it('should explain an unknown product status', () => {
     const result = createChemicalProductBodySchema.safeParse(
       makeCreateChemicalProductBody({
-        productStatus: 'ARCHIVED' as ProductStatus,
+        productStatus: 'ARCHIVED',
       }),
     )
 

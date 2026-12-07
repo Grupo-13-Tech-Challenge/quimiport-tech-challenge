@@ -4,10 +4,17 @@ import type { IChemicalProduct } from '@/domain/models/chemical-product.interfac
 import type { IChemicalProductRepository } from '@/domain/repositories/chemical-product.repository.interface'
 import type { CreateChemicalProductDTO } from '@/interfaces/dtos/create-chemical-product.dto'
 
+type CreateChemicalProductInput = Omit<
+  CreateChemicalProductDTO,
+  'productStatus'
+> & {
+  productStatus: ProductStatus
+}
+
 export class CreateChemicalProductUseCase {
   constructor(private chemicalProductRepository: IChemicalProductRepository) {}
 
-  async handler(data: CreateChemicalProductDTO): Promise<IChemicalProduct> {
+  async handler(data: CreateChemicalProductInput): Promise<IChemicalProduct> {
     if (data.productStatus !== ProductStatus.ACTIVE) {
       throw new ProductMustBeCreatedActiveError()
     }
