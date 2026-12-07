@@ -37,12 +37,6 @@ describe('CancelChemicalCargoUseCase', () => {
     )
   })
 
-  it('should throw ResourceNotFoundError when id is not a valid uuid', async () => {
-    await expect(sut.handler('abc', 'reason')).rejects.toBeInstanceOf(
-      ResourceNotFoundError,
-    )
-  })
-
   it.each([
     CargoStatus.IN_TRANSIT,
     CargoStatus.COMPLETED,

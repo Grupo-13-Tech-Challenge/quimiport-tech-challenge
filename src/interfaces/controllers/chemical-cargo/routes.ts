@@ -80,10 +80,11 @@ export async function chemicalCargo(app: FastifyInstance) {
         tags: ['chemical-cargo'],
         summary: 'Find a chemical cargo by id',
         description:
-          'Returns the cargo and its product. An unknown or invalid id responds with 404.',
+          'Returns the cargo and its product. An invalid id responds with 400. An unknown id responds with 404.',
         params: idParamSchema,
         response: {
           200: chemicalCargoResponseSchema,
+          400: cargoValidationErrorResponseSchema,
           404: notFoundErrorResponseSchema,
           500: internalErrorResponseSchema,
         },
@@ -99,7 +100,7 @@ export async function chemicalCargo(app: FastifyInstance) {
         tags: ['chemical-cargo'],
         summary: 'Update a chemical cargo status',
         description:
-          'Moves a cargo only through the allowed state machine. REGISTERED can go to UNDER_ANALYSIS or CANCELED. UNDER_ANALYSIS can go to UNDER_INSPECTION or CANCELED. UNDER_INSPECTION can go to RELEASED, BLOCKED, or CANCELED. RELEASED requires valid required documentation, otherwise the response is 409. RELEASED can go to IN_TRANSIT or CANCELED. IN_TRANSIT can go to COMPLETED. BLOCKED can go to CANCELED. COMPLETED and CANCELED are terminal. Any other transition responds with 409. An unknown or invalid id responds with 404.',
+          'Moves a cargo only through the allowed state machine. REGISTERED can go to UNDER_ANALYSIS or CANCELED. UNDER_ANALYSIS can go to UNDER_INSPECTION or CANCELED. UNDER_INSPECTION can go to RELEASED, BLOCKED, or CANCELED. RELEASED requires valid required documentation, otherwise the response is 409. RELEASED can go to IN_TRANSIT or CANCELED. IN_TRANSIT can go to COMPLETED. BLOCKED can go to CANCELED. COMPLETED and CANCELED are terminal. Any other transition responds with 409. An invalid id responds with 400. An unknown id responds with 404.',
         params: idParamSchema,
         body: updateChemicalCargoStatusBodySchema,
         response: {
@@ -121,10 +122,11 @@ export async function chemicalCargo(app: FastifyInstance) {
         tags: ['chemical-cargo'],
         summary: 'Release a chemical cargo',
         description:
-          'Releases a cargo that is UNDER_INSPECTION and has valid required documentation. Any other status responds with 409. A cargo without valid documentation responds with 409. An unknown or invalid id responds with 404.',
+          'Releases a cargo that is UNDER_INSPECTION and has valid required documentation. Any other status responds with 409. A cargo without valid documentation responds with 409. An invalid id responds with 400. An unknown id responds with 404.',
         params: idParamSchema,
         response: {
           200: releasedChemicalCargoResponseSchema,
+          400: cargoValidationErrorResponseSchema,
           404: notFoundErrorResponseSchema,
           409: missingDocumentationResponseSchema,
           500: internalErrorResponseSchema,
@@ -141,7 +143,7 @@ export async function chemicalCargo(app: FastifyInstance) {
         tags: ['chemical-cargo'],
         summary: 'Block a chemical cargo',
         description:
-          'Blocks a cargo that is UNDER_INSPECTION. A reason is required. Any other current status responds with 409. An unknown or invalid id responds with 404.',
+          'Blocks a cargo that is UNDER_INSPECTION. A reason is required. Any other current status responds with 409. An invalid id responds with 400. An unknown id responds with 404.',
         params: idParamSchema,
         body: changeChemicalCargoStatusBodySchema,
         response: {
@@ -163,7 +165,7 @@ export async function chemicalCargo(app: FastifyInstance) {
         tags: ['chemical-cargo'],
         summary: 'Cancel a chemical cargo',
         description:
-          'Cancels a cargo from REGISTERED, UNDER_ANALYSIS, UNDER_INSPECTION, RELEASED, or BLOCKED. A reason is required. Completed, in transit, or already canceled cargos respond with 409. An unknown or invalid id responds with 404.',
+          'Cancels a cargo from REGISTERED, UNDER_ANALYSIS, UNDER_INSPECTION, RELEASED, or BLOCKED. A reason is required. Completed, in transit, or already canceled cargos respond with 409. An invalid id responds with 400. An unknown id responds with 404.',
         params: idParamSchema,
         body: changeChemicalCargoStatusBodySchema,
         response: {

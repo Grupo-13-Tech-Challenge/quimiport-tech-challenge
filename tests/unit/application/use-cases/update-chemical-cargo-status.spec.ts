@@ -35,12 +35,6 @@ describe('UpdateChemicalCargoStatusUseCase', () => {
     ).rejects.toBeInstanceOf(ResourceNotFoundError)
   })
 
-  it('should throw ResourceNotFoundError when id is not a valid uuid', async () => {
-    await expect(
-      sut.handler('abc', CargoStatus.CANCELED),
-    ).rejects.toBeInstanceOf(ResourceNotFoundError)
-  })
-
   it('should release a cargo in inspection when documentation is valid', async () => {
     const cargo = makeChemicalCargo({
       cargoStatus: CargoStatus.UNDER_INSPECTION,

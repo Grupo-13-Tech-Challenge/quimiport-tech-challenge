@@ -30,7 +30,7 @@ export async function chemicalProduct(app: FastifyInstance) {
         tags: ['chemical-product'],
         summary: 'Create a chemical product',
         description:
-          'Creates a product with status ACTIVE. A product cannot be created without a name or without a risk class.',
+          'Creates a product with status ACTIVE. productStatus is optional. INACTIVE is rejected because inactivation is a separate operation. An unknown status responds with 400 and explains the error. A product cannot be created without a name or without a risk class.',
         body: createChemicalProductBodySchema,
         response: {
           201: chemicalProductResponseSchema,
@@ -67,10 +67,11 @@ export async function chemicalProduct(app: FastifyInstance) {
         tags: ['chemical-product'],
         summary: 'Find a chemical product by id',
         description:
-          'Returns the product when the id exists. An unknown or invalid id responds with 404.',
+          'Returns the product when the id exists. An invalid id responds with 400. An unknown id responds with 404.',
         params: idParamSchema,
         response: {
           200: chemicalProductResponseSchema,
+          400: productValidationErrorResponseSchema,
           404: notFoundErrorResponseSchema,
           500: internalErrorResponseSchema,
         },
@@ -86,7 +87,7 @@ export async function chemicalProduct(app: FastifyInstance) {
         tags: ['chemical-product'],
         summary: 'Update a chemical product',
         description:
-          'Replaces the product data. Name and risk class are required. The current status is preserved. An unknown or invalid id responds with 404.',
+          'Replaces the product data. Name and risk class are required. The current status is preserved. An invalid id responds with 400. An unknown id responds with 404.',
         params: idParamSchema,
         body: updateChemicalProductBodySchema,
         response: {
@@ -107,10 +108,11 @@ export async function chemicalProduct(app: FastifyInstance) {
         tags: ['chemical-product'],
         summary: 'Deactivate a chemical product',
         description:
-          'Sets the product status to INACTIVE. An unknown or invalid id responds with 404.',
+          'Sets the product status to INACTIVE. An invalid id responds with 400. An unknown id responds with 404.',
         params: idParamSchema,
         response: {
           200: inactiveChemicalProductResponseSchema,
+          400: productValidationErrorResponseSchema,
           404: notFoundErrorResponseSchema,
           500: internalErrorResponseSchema,
         },

@@ -164,6 +164,14 @@ export const productValidationErrorResponseSchema = z
         error: [
           { message: 'Name is required', path: ['name'] },
           { message: 'Risk class is required', path: ['riskClass'] },
+          {
+            message: 'Product status must be ACTIVE or INACTIVE',
+            path: ['productStatus'],
+          },
+          {
+            message: 'Chemical product must be created with status ACTIVE',
+            path: ['productStatus'],
+          },
         ],
       },
     ],
