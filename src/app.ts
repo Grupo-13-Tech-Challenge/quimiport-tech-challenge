@@ -1,6 +1,8 @@
 import { chemicalCargo } from '@/interfaces/controllers/chemical-cargo/routes'
 import { chemicalProduct } from '@/interfaces/controllers/chemical-product/routes'
 import { globalErrorHandler } from '@/interfaces/errors/global-error-handler'
+import { validateJwt } from '@/interfaces/middlewares/validate-jwt'
+import { jwt } from '@/interfaces/plugins/jwt'
 import { swagger } from '@/interfaces/plugins/swagger'
 import fastify from 'fastify'
 import fastifyMetrics from 'fastify-metrics'
@@ -16,6 +18,8 @@ export const app = fastify({
 app.setValidatorCompiler(validatorCompiler)
 app.setSerializerCompiler(serializerCompiler)
 
+app.register(jwt)
+app.addHook('onRequest', validateJwt)
 app.register(swagger)
 app.register(fastifyMetrics, { endpoint: '/metrics' })
 app.register(chemicalProduct)

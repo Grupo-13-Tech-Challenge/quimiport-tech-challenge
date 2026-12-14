@@ -1,3 +1,17 @@
+INSERT INTO administrator (
+    id,
+    name,
+    email,
+    login,
+    password
+) VALUES (
+    'a1000000-0000-4000-8000-000000000001',
+    'Administrador QuimiPort',
+    'admin@quimiport.local',
+    'admin',
+    '$2b$10$T8EvVpFoUpHISBonoxj4M.yxpLi8O5xH419m6g69ZZa2r1TGly7lq'
+) ON CONFLICT (id) DO NOTHING;
+
 INSERT INTO chemical_product (
     id,
     name,
