@@ -15,6 +15,11 @@ export const swagger = fp(async function swagger(app: FastifyInstance) {
       },
       tags: [
         {
+          name: 'administrator',
+          description:
+            'Authenticate an administrator and receive an access token',
+        },
+        {
           name: 'chemical-product',
           description:
             'Create, update, query, and deactivate chemical products',

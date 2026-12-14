@@ -12,7 +12,7 @@ describe('validateJwt', () => {
     app.addHook('onRequest', validateJwt)
 
     app.get('/chemical-product', async () => ({ ok: true }))
-    app.post('/operadores/autenticacao', async () => ({ ok: true }))
+    app.post('/administrator/authenticate', async () => ({ ok: true }))
     app.get('/docs', async () => ({ ok: true }))
 
     await app.ready()
@@ -62,7 +62,7 @@ describe('validateJwt', () => {
   it('leaves authentication routes public', async () => {
     const response = await app.inject({
       method: 'POST',
-      url: '/operadores/autenticacao',
+      url: '/administrator/authenticate',
     })
 
     expect(response.statusCode).toBe(200)
