@@ -149,7 +149,7 @@ Os caminhos estão em inglês. O desafio sugere rotas em português, e a API man
 
 O projeto utiliza PostgreSQL como banco de dados relacional, com TypeORM e o driver `pg` para integração com a aplicação.
 
-O arquivo `script.sql` cria as tabelas `chemical_product`, `technical_responsible`, `chemical_cargo` e `cargo_document`, com as chaves estrangeiras da carga para o produto e para o responsável técnico, e do documento para a carga. O status do produto e o status da carga são enums no banco. O arquivo `seed.sql` insere um produto ativo, um responsável técnico e uma carga em inspeção com documento válido, para o cadastro e a liberação poderem ser exercitados num banco novo.
+O arquivo `script.sql` cria as tabelas `chemical_product`, `technical_responsible`, `chemical_cargo`, `cargo_document` e `administrator`, com as chaves estrangeiras da carga para o produto e para o responsável técnico, e do documento para a carga. O status do produto e o status da carga são enums no banco. O arquivo `seed.sql` insere um produto ativo, um responsável técnico, uma carga em inspeção com documento válido e o primeiro administrador. Não há cadastro público de administrador: esse usuário inicial entra só pelo seed. O login de desenvolvimento é `admin` e a senha é `admin123`. A senha fica armazenada com hash bcrypt e não aparece nas respostas da API.
 
 ## Instalação e execução
 
@@ -185,6 +185,7 @@ Copie `.env.example` para `.env`. A aplicação lê:
 | `DATABASE_HOST` | No Compose, o serviço usa `postgres`. Na máquina, use `localhost`. |
 | `DATABASE_NAME` | Nome do banco. No exemplo, `quimiport`. |
 | `DATABASE_PORT` | No Compose, `5432`. Na máquina, a porta publicada é `5433`. |
+| `JWT_SECRET` | Chave usada para assinar o token de acesso. No exemplo, um valor só de desenvolvimento. |
 
 O arquivo `.env` não entra no Git. O exemplo traz só os valores de desenvolvimento.
 
