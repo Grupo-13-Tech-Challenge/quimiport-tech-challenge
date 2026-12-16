@@ -211,6 +211,8 @@ export const invalidCredentialsResponseSchema = messageResponse(
   'Invalid credentials',
 )
 
+export const unauthorizedResponseSchema = messageResponse('Unauthorized')
+
 export const missingDocumentationResponseSchema = messageResponse(
   'Cargo cannot be released without valid required documentation',
 )
