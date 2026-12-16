@@ -25,7 +25,7 @@ export async function administrator(app: FastifyInstance) {
         tags: ['administrator'],
         summary: 'Authenticate an administrator',
         description:
-          'Checks the login and password of an administrator created by the seed. The response contains an access token and never returns the password. Invalid credentials respond with 401.',
+          'Checks the login and password of an administrator created by the seed. The response contains an access token that expires in 30 minutes and never returns the password. Invalid credentials respond with 401.',
         body: authenticateAdministratorBodySchema,
         response: {
           200: accessTokenResponseSchema,

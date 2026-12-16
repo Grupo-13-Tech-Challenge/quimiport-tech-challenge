@@ -125,7 +125,7 @@ Na API esses status são `REGISTERED`, `UNDER_ANALYSIS`, `UNDER_INSPECTION`, `RE
 
 | Método | Endpoint | Descrição |
 |---|---|---|
-| POST | `/administrator/authenticate` | Autenticar administrador e receber o token de acesso |
+| POST | `/administrator/authenticate` | Autenticar administrador e receber o token de acesso. O token expira em 30 minutos |
 | GET | `/administrator` | Listar administradores. `page` começa em 1 e `limit` em 10. A senha não é retornada |
 
 Os caminhos da API ficam em inglês, no mesmo padrão de `chemical-product` e `inactivate`.
@@ -192,7 +192,7 @@ Copie `.env.example` para `.env`. A aplicação lê:
 | `DATABASE_HOST` | No Compose, o serviço usa `postgres`. Na máquina, use `localhost`. |
 | `DATABASE_NAME` | Nome do banco. No exemplo, `quimiport`. |
 | `DATABASE_PORT` | No Compose, `5432`. Na máquina, a porta publicada é `5433`. |
-| `JWT_SECRET` | Chave usada para assinar o token de acesso. No exemplo, um valor só de desenvolvimento. |
+| `JWT_SECRET` | Chave usada para assinar o token de acesso. O token expira em 30 minutos. No exemplo, um valor só de desenvolvimento. |
 
 O arquivo `.env` não entra no Git. O exemplo traz só os valores de desenvolvimento.
 
