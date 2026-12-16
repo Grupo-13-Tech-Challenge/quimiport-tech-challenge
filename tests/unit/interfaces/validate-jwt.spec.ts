@@ -32,6 +32,25 @@ describe('validateJwt', () => {
     expect(response.json()).toEqual({ message: 'Unauthorized' })
   })
 
+  it('rejects a protected route with an expired token', async () => {
+    const token = app.jwt.sign(
+      {
+        sub: 'a1000000-0000-4000-8000-000000000001',
+        role: UserRole.ADMINISTRATOR,
+      },
+      { expiresIn: -1 },
+    )
+
+    const response = await app.inject({
+      method: 'GET',
+      url: '/chemical-product',
+      headers: { authorization: `Bearer ${token}` },
+    })
+
+    expect(response.statusCode).toBe(401)
+    expect(response.json()).toEqual({ message: 'Unauthorized' })
+  })
+
   it('rejects a protected route with an invalid token', async () => {
     const response = await app.inject({
       method: 'GET',
