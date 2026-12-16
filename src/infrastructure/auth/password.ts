@@ -1,6 +1,13 @@
+import type { IPasswordHasher } from '@/domain/services/password-hasher'
 import bcrypt from 'bcryptjs'
 
 const SALT_ROUNDS = 10
+
+export class BcryptPasswordHasher implements IPasswordHasher {
+  compare(password: string, storedPassword: string): Promise<boolean> {
+    return comparePassword(password, storedPassword)
+  }
+}
 
 export function hashPassword(password: string): Promise<string> {
   return bcrypt.hash(password, SALT_ROUNDS)

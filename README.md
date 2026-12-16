@@ -121,7 +121,13 @@ Na API esses status são `REGISTERED`, `UNDER_ANALYSIS`, `UNDER_INSPECTION`, `RE
 
 ## Endpoints da API
 
-Os caminhos estão em inglês. O desafio sugere rotas em português, e a API mantém o mesmo recurso e o mesmo método.
+### Administradores
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| POST | `/administrator/authenticate` | Autenticar administrador e receber o token de acesso |
+
+Os caminhos da API ficam em inglês, no mesmo padrão de `chemical-product` e `inactivate`.
 
 ### Produtos químicos
 

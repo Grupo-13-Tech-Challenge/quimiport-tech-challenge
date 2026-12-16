@@ -207,6 +207,10 @@ export const reasonValidationErrorResponseSchema = z
 
 export const notFoundErrorResponseSchema = messageResponse('Resource not found')
 
+export const invalidCredentialsResponseSchema = messageResponse(
+  'Invalid credentials',
+)
+
 export const missingDocumentationResponseSchema = messageResponse(
   'Cargo cannot be released without valid required documentation',
 )

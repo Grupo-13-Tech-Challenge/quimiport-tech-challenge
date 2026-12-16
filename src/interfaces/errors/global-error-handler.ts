@@ -21,6 +21,9 @@ export const errorHandlerMap: ErrorHandlerMap = {
   ResourceNotFoundError: (error, __, reply) => {
     return reply.status(404).send({ message: error.message })
   },
+  InvalidCredentialsError: (error, __, reply) => {
+    return reply.status(401).send({ message: error.message })
+  },
   InvalidStatusTransitionError: (error, __, reply) => {
     return reply.status(409).send({ message: error.message })
   },

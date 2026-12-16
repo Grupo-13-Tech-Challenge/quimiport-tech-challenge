@@ -1,9 +1,9 @@
 import type { FastifyReply, FastifyRequest } from 'fastify'
 
 const publicRoutes = new Set([
-  'POST-/administradores/autenticacao',
-  'POST-/operadores/autenticacao',
-  'POST-/despachantes/autenticacao',
+  'POST-/administrator/authenticate',
+  'POST-/operator/authenticate',
+  'POST-/dispatcher/authenticate',
 ])
 
 function isPublicPath(url: string) {
