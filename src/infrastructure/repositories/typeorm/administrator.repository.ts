@@ -11,6 +11,14 @@ export class AdministratorRepository implements IAdministratorRepository {
     this.repository = appDataSource.getRepository(Administrator)
   }
 
+  findAll(page: number, limit: number): Promise<IAdministrator[]> {
+    return this.repository.find({
+      skip: (page - 1) * limit,
+      take: limit,
+      order: { createdAt: 'ASC' },
+    })
+  }
+
   async findByLogin(login: string): Promise<IAdministrator | null> {
     return this.repository.findOne({
       where: { login },

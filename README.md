@@ -126,6 +126,7 @@ Na API esses status são `REGISTERED`, `UNDER_ANALYSIS`, `UNDER_INSPECTION`, `RE
 | Método | Endpoint | Descrição |
 |---|---|---|
 | POST | `/administrator/authenticate` | Autenticar administrador e receber o token de acesso |
+| GET | `/administrator` | Listar administradores. `page` começa em 1 e `limit` em 10. A senha não é retornada |
 
 Os caminhos da API ficam em inglês, no mesmo padrão de `chemical-product` e `inactivate`.
 
