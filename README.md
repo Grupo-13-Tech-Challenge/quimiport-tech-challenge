@@ -135,6 +135,7 @@ Na API esses status são `REGISTERED`, `UNDER_ANALYSIS`, `UNDER_INSPECTION`, `RE
 | Método | Endpoint | Descrição |
 |---|---|---|
 | POST | `/operator` | Cadastrar operador. Somente administrador. A senha não é retornada |
+| GET | `/operator` | Listar operadores. `page` começa em 1 e `limit` em 10. `login` filtra pelo login. A senha não é retornada |
 
 Os caminhos da API ficam em inglês, no mesmo padrão de `chemical-product` e `inactivate`.
 
