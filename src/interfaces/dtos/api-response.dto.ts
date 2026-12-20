@@ -213,6 +213,10 @@ export const invalidCredentialsResponseSchema = messageResponse(
 
 export const unauthorizedResponseSchema = messageResponse('Unauthorized')
 
+export const emailAlreadyInUseResponseSchema = messageResponse(
+  'Email is already in use',
+)
+
 export const missingDocumentationResponseSchema = messageResponse(
   'Cargo cannot be released without valid required documentation',
 )
