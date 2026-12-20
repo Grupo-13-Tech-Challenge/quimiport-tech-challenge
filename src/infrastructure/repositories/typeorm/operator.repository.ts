@@ -45,4 +45,8 @@ export class OperatorRepository implements IOperatorRepository {
   async update(operator: IOperator): Promise<IOperator> {
     return this.repository.save(operator)
   }
+
+  async delete(id: string): Promise<void> {
+    await this.repository.delete(id)
+  }
 }

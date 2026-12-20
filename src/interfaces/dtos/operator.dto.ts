@@ -40,3 +40,17 @@ export const operatorResponseSchema = z
 export const operatorListResponseSchema = z.array(operatorResponseSchema).meta({
   examples: [[operatorExample]],
 })
+
+export const operatorIdValidationErrorResponseSchema = z
+  .object({
+    message: z.string(),
+    error: z.unknown().optional(),
+  })
+  .meta({
+    examples: [
+      {
+        message: 'Validation Error',
+        error: [{ message: 'Id must be a valid UUID', path: ['id'] }],
+      },
+    ],
+  })
