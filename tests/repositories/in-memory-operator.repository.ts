@@ -47,4 +47,8 @@ export class InMemoryOperatorRepository implements IOperatorRepository {
 
     return operator
   }
+
+  async delete(id: string): Promise<void> {
+    this.items = this.items.filter((item) => item.id !== id)
+  }
 }

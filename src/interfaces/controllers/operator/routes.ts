@@ -11,6 +11,7 @@ import {
   createOperatorValidationErrorResponseSchema,
 } from '@/interfaces/dtos/create-operator.dto'
 import {
+  operatorIdValidationErrorResponseSchema,
   operatorListQuerySchema,
   operatorListResponseSchema,
   operatorResponseSchema,
@@ -24,7 +25,9 @@ import { UserRole } from '@/domain/enums/user-role.enum'
 import { authorizeRoles } from '@/interfaces/middlewares/authorize-roles'
 import type { ZodTypeProvider } from 'fastify-type-provider-zod'
 import type { FastifyInstance } from 'fastify'
+import { z } from 'zod'
 import { createOperator } from './create'
+import { deleteOperator } from './delete'
 import { findAllOperator } from './find-all'
 import { updateOperator } from './update'
 
@@ -96,5 +99,28 @@ export async function operator(app: FastifyInstance) {
       },
     },
     updateOperator,
+  )
+
+  routes.delete(
+    '/operator/:id',
+    {
+      preHandler: authorizeRoles(UserRole.ADMINISTRATOR),
+      schema: {
+        tags: ['operator'],
+        summary: 'Delete an operator',
+        description:
+          'Deletes an operator. Only an administrator can delete an operator. An invalid id responds with 400. An unknown id responds with 404. A missing or invalid token responds with 401. Another authenticated role responds with 403.',
+        params: idParamSchema,
+        response: {
+          204: z.null(),
+          400: operatorIdValidationErrorResponseSchema,
+          401: unauthorizedResponseSchema,
+          403: forbiddenResponseSchema,
+          404: notFoundErrorResponseSchema,
+          500: internalErrorResponseSchema,
+        },
+      },
+    },
+    deleteOperator,
   )
 }
