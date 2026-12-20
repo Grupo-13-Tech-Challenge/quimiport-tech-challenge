@@ -138,6 +138,7 @@ Na API esses status são `REGISTERED`, `UNDER_ANALYSIS`, `UNDER_INSPECTION`, `RE
 | GET | `/operator` | Listar operadores. `page` começa em 1 e `limit` em 10. `login` filtra pelo login. A senha não é retornada |
 | PUT | `/operator/:id` | Atualizar nome e e-mail de um operador. Somente administrador. A senha é opcional e não é retornada |
 | DELETE | `/operator/:id` | Excluir um operador. Somente administrador |
+| POST | `/operator/authenticate` | Autenticar operador e receber o token de acesso. O token expira em 30 minutos |
 
 Os caminhos da API ficam em inglês, no mesmo padrão de `chemical-product` e `inactivate`.
 
