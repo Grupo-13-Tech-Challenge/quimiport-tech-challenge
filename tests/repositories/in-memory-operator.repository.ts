@@ -1,0 +1,26 @@
+import { randomUUID } from 'node:crypto'
+import type { IOperator } from '@/domain/models/operator.interface'
+import type { IOperatorRepository } from '@/domain/repositories/operator.repository.interface'
+
+export class InMemoryOperatorRepository implements IOperatorRepository {
+  public items: IOperator[] = []
+
+  async findByEmail(email: string): Promise<IOperator | null> {
+    return this.items.find((item) => item.email === email) ?? null
+  }
+
+  async findByLogin(login: string): Promise<IOperator | null> {
+    return this.items.find((item) => item.login === login) ?? null
+  }
+
+  async create(operator: IOperator): Promise<IOperator> {
+    const created: IOperator = {
+      ...operator,
+      id: operator.id ?? randomUUID(),
+    }
+
+    this.items.push(created)
+
+    return created
+  }
+}

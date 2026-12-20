@@ -1,4 +1,5 @@
 import { administrator } from '@/interfaces/controllers/administrator/routes'
+import { operator } from '@/interfaces/controllers/operator/routes'
 import { chemicalCargo } from '@/interfaces/controllers/chemical-cargo/routes'
 import { chemicalProduct } from '@/interfaces/controllers/chemical-product/routes'
 import { globalErrorHandler } from '@/interfaces/errors/global-error-handler'
@@ -24,6 +25,7 @@ app.addHook('onRequest', validateJwt)
 app.register(swagger)
 app.register(fastifyMetrics, { endpoint: '/metrics' })
 app.register(administrator)
+app.register(operator)
 app.register(chemicalProduct)
 app.register(chemicalCargo)
 

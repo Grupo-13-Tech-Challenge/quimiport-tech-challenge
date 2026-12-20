@@ -19,6 +19,10 @@ export const swagger = fp(async function swagger(app: FastifyInstance) {
           description: 'Authenticate, list, update, and delete administrators',
         },
         {
+          name: 'operator',
+          description: 'Register an operator',
+        },
+        {
           name: 'chemical-product',
           description:
             'Create, update, query, and deactivate chemical products',

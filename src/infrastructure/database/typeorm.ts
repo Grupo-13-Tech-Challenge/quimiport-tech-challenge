@@ -1,4 +1,5 @@
 import { Administrator } from '@/domain/entities/administrator.entity'
+import { Operator } from '@/domain/entities/operator.entity'
 import { ChemicalCargo } from '@/domain/entities/chemical-cargo.entity'
 import { ChemicalProduct } from '@/domain/entities/chemical-product.entity'
 import { env } from '@/env'
@@ -10,7 +11,7 @@ export const appDataSource = new DataSource({
   port: env.DATABASE_PORT,
   username: env.DATABASE_USER,
   password: env.DATABASE_PASSWORD,
-  entities: [ChemicalProduct, ChemicalCargo, Administrator],
+  entities: [ChemicalProduct, ChemicalCargo, Administrator, Operator],
   database: env.DATABASE_NAME,
   logging: env.NODE_ENV === 'development',
 })
