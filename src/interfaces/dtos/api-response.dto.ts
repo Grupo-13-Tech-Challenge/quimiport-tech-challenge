@@ -234,6 +234,8 @@ export const operatorConflictResponseSchema = z
     ],
   })
 
+export const dispatcherConflictResponseSchema = operatorConflictResponseSchema
+
 export const missingDocumentationResponseSchema = messageResponse(
   'Cargo cannot be released without valid required documentation',
 )

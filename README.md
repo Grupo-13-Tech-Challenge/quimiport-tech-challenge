@@ -140,6 +140,12 @@ Na API esses status são `REGISTERED`, `UNDER_ANALYSIS`, `UNDER_INSPECTION`, `RE
 | DELETE | `/operator/:id` | Excluir um operador. Somente administrador |
 | POST | `/operator/authenticate` | Autenticar operador e receber o token de acesso. O token expira em 30 minutos |
 
+### Despachantes
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| POST | `/dispatcher` | Cadastrar despachante. Administrador ou operador. A senha não é retornada |
+
 Os caminhos da API ficam em inglês, no mesmo padrão de `chemical-product` e `inactivate`.
 
 ### Produtos químicos
@@ -168,7 +174,7 @@ Os caminhos da API ficam em inglês, no mesmo padrão de `chemical-product` e `i
 
 O projeto utiliza PostgreSQL como banco de dados relacional, com TypeORM e o driver `pg` para integração com a aplicação.
 
-O arquivo `script.sql` cria as tabelas `chemical_product`, `technical_responsible`, `chemical_cargo`, `cargo_document`, `administrator` e `operator`, com as chaves estrangeiras da carga para o produto e para o responsável técnico, e do documento para a carga. O status do produto e o status da carga são enums no banco. O arquivo `seed.sql` insere um produto ativo, um responsável técnico, uma carga em inspeção com documento válido e o primeiro administrador. Não há cadastro público de administrador: esse usuário inicial entra só pelo seed. O login de desenvolvimento é `admin` e a senha é `admin123`. A senha fica armazenada com hash bcrypt e não aparece nas respostas da API.
+O arquivo `script.sql` cria as tabelas `chemical_product`, `technical_responsible`, `chemical_cargo`, `cargo_document`, `administrator`, `operator` e `dispatcher`, com as chaves estrangeiras da carga para o produto e para o responsável técnico, e do documento para a carga. O status do produto e o status da carga são enums no banco. O arquivo `seed.sql` insere um produto ativo, um responsável técnico, uma carga em inspeção com documento válido e o primeiro administrador. Não há cadastro público de administrador: esse usuário inicial entra só pelo seed. O login de desenvolvimento é `admin` e a senha é `admin123`. A senha fica armazenada com hash bcrypt e não aparece nas respostas da API.
 
 ## Instalação e execução
 
