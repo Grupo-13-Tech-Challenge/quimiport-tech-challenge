@@ -19,9 +19,25 @@ export class AdministratorRepository implements IAdministratorRepository {
     })
   }
 
+  async findById(id: string): Promise<IAdministrator | null> {
+    return this.repository.findOne({
+      where: { id },
+    })
+  }
+
+  async findByEmail(email: string): Promise<IAdministrator | null> {
+    return this.repository.findOne({
+      where: { email },
+    })
+  }
+
   async findByLogin(login: string): Promise<IAdministrator | null> {
     return this.repository.findOne({
       where: { login },
     })
+  }
+
+  async update(administrator: IAdministrator): Promise<IAdministrator> {
+    return this.repository.save(administrator)
   }
 }

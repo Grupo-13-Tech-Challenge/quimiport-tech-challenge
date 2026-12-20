@@ -1,7 +1,12 @@
-import { administratorListResponseSchema } from '@/interfaces/dtos/administrator.dto'
 import {
+  administratorListResponseSchema,
+  administratorResponseSchema,
+} from '@/interfaces/dtos/administrator.dto'
+import {
+  emailAlreadyInUseResponseSchema,
   internalErrorResponseSchema,
   invalidCredentialsResponseSchema,
+  notFoundErrorResponseSchema,
   unauthorizedResponseSchema,
 } from '@/interfaces/dtos/api-response.dto'
 import {
@@ -9,11 +14,19 @@ import {
   authenticateAdministratorBodySchema,
   authenticationValidationErrorResponseSchema,
 } from '@/interfaces/dtos/authenticate-administrator.dto'
-import { paginationQuerySchema } from '@/interfaces/dtos/http.dto'
+import {
+  idParamSchema,
+  paginationQuerySchema,
+} from '@/interfaces/dtos/http.dto'
+import {
+  updateAdministratorBodySchema,
+  updateAdministratorValidationErrorResponseSchema,
+} from '@/interfaces/dtos/update-administrator.dto'
 import type { ZodTypeProvider } from 'fastify-type-provider-zod'
 import type { FastifyInstance } from 'fastify'
 import { authenticate } from './authenticate'
 import { findAllAdministrator } from './find-all'
+import { updateAdministrator } from './update'
 
 export async function administrator(app: FastifyInstance) {
   const routes = app.withTypeProvider<ZodTypeProvider>()
@@ -55,5 +68,28 @@ export async function administrator(app: FastifyInstance) {
       },
     },
     findAllAdministrator,
+  )
+
+  routes.put(
+    '/administrator/:id',
+    {
+      schema: {
+        tags: ['administrator'],
+        summary: 'Update an administrator',
+        description:
+          'Updates the administrator name and email. Login and password stay unchanged, and the password is never returned. An invalid id responds with 400. An unknown id responds with 404. An email already used by another administrator responds with 409. A missing or invalid token responds with 401.',
+        params: idParamSchema,
+        body: updateAdministratorBodySchema,
+        response: {
+          200: administratorResponseSchema,
+          400: updateAdministratorValidationErrorResponseSchema,
+          401: unauthorizedResponseSchema,
+          404: notFoundErrorResponseSchema,
+          409: emailAlreadyInUseResponseSchema,
+          500: internalErrorResponseSchema,
+        },
+      },
+    },
+    updateAdministrator,
   )
 }

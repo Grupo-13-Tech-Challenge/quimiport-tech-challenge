@@ -24,6 +24,9 @@ export const errorHandlerMap: ErrorHandlerMap = {
   InvalidCredentialsError: (error, __, reply) => {
     return reply.status(401).send({ message: error.message })
   },
+  EmailAlreadyInUseError: (error, __, reply) => {
+    return reply.status(409).send({ message: error.message })
+  },
   InvalidStatusTransitionError: (error, __, reply) => {
     return reply.status(409).send({ message: error.message })
   },
