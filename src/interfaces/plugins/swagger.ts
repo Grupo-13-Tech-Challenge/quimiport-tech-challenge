@@ -20,7 +20,7 @@ export const swagger = fp(async function swagger(app: FastifyInstance) {
         },
         {
           name: 'operator',
-          description: 'Register and list operators',
+          description: 'Register, list, and update operators',
         },
         {
           name: 'chemical-product',

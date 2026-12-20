@@ -20,6 +20,12 @@ export class OperatorRepository implements IOperatorRepository {
     })
   }
 
+  async findById(id: string): Promise<IOperator | null> {
+    return this.repository.findOne({
+      where: { id },
+    })
+  }
+
   async findByEmail(email: string): Promise<IOperator | null> {
     return this.repository.findOne({
       where: { email },
@@ -33,6 +39,10 @@ export class OperatorRepository implements IOperatorRepository {
   }
 
   async create(operator: IOperator): Promise<IOperator> {
+    return this.repository.save(operator)
+  }
+
+  async update(operator: IOperator): Promise<IOperator> {
     return this.repository.save(operator)
   }
 }

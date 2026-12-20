@@ -1,6 +1,8 @@
 import {
+  emailAlreadyInUseResponseSchema,
   forbiddenResponseSchema,
   internalErrorResponseSchema,
+  notFoundErrorResponseSchema,
   operatorConflictResponseSchema,
   unauthorizedResponseSchema,
 } from '@/interfaces/dtos/api-response.dto'
@@ -13,12 +15,18 @@ import {
   operatorListResponseSchema,
   operatorResponseSchema,
 } from '@/interfaces/dtos/operator.dto'
+import { idParamSchema } from '@/interfaces/dtos/http.dto'
+import {
+  updateOperatorBodySchema,
+  updateOperatorValidationErrorResponseSchema,
+} from '@/interfaces/dtos/update-operator.dto'
 import { UserRole } from '@/domain/enums/user-role.enum'
 import { authorizeRoles } from '@/interfaces/middlewares/authorize-roles'
 import type { ZodTypeProvider } from 'fastify-type-provider-zod'
 import type { FastifyInstance } from 'fastify'
 import { createOperator } from './create'
 import { findAllOperator } from './find-all'
+import { updateOperator } from './update'
 
 export async function operator(app: FastifyInstance) {
   const routes = app.withTypeProvider<ZodTypeProvider>()
@@ -63,5 +71,30 @@ export async function operator(app: FastifyInstance) {
       },
     },
     findAllOperator,
+  )
+
+  routes.put(
+    '/operator/:id',
+    {
+      preHandler: authorizeRoles(UserRole.ADMINISTRATOR),
+      schema: {
+        tags: ['operator'],
+        summary: 'Update an operator',
+        description:
+          'Updates the operator name and email. Password is optional. When it is sent, it is stored as a hash. The login stays unchanged, and the password is never returned. Only an administrator can update an operator. An invalid id responds with 400. An unknown id responds with 404. An email already used by another operator responds with 409. A missing or invalid token responds with 401. Another authenticated role responds with 403.',
+        params: idParamSchema,
+        body: updateOperatorBodySchema,
+        response: {
+          200: operatorResponseSchema,
+          400: updateOperatorValidationErrorResponseSchema,
+          401: unauthorizedResponseSchema,
+          403: forbiddenResponseSchema,
+          404: notFoundErrorResponseSchema,
+          409: emailAlreadyInUseResponseSchema,
+          500: internalErrorResponseSchema,
+        },
+      },
+    },
+    updateOperator,
   )
 }
