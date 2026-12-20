@@ -29,3 +29,17 @@ export const administratorListResponseSchema = z
   .meta({
     examples: [[administratorExample]],
   })
+
+export const administratorIdValidationErrorResponseSchema = z
+  .object({
+    message: z.string(),
+    error: z.unknown().optional(),
+  })
+  .meta({
+    examples: [
+      {
+        message: 'Validation Error',
+        error: [{ message: 'Id must be a valid UUID', path: ['id'] }],
+      },
+    ],
+  })

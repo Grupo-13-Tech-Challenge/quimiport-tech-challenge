@@ -128,6 +128,7 @@ Na API esses status são `REGISTERED`, `UNDER_ANALYSIS`, `UNDER_INSPECTION`, `RE
 | POST | `/administrator/authenticate` | Autenticar administrador e receber o token de acesso. O token expira em 30 minutos |
 | GET | `/administrator` | Listar administradores. `page` começa em 1 e `limit` em 10. A senha não é retornada |
 | PUT | `/administrator/:id` | Atualizar nome e e-mail de um administrador. A senha não é alterada nem retornada |
+| DELETE | `/administrator/:id` | Excluir um administrador |
 
 Os caminhos da API ficam em inglês, no mesmo padrão de `chemical-product` e `inactivate`.
 

@@ -1,4 +1,5 @@
 import {
+  administratorIdValidationErrorResponseSchema,
   administratorListResponseSchema,
   administratorResponseSchema,
 } from '@/interfaces/dtos/administrator.dto'
@@ -24,8 +25,10 @@ import {
 } from '@/interfaces/dtos/update-administrator.dto'
 import type { ZodTypeProvider } from 'fastify-type-provider-zod'
 import type { FastifyInstance } from 'fastify'
+import { z } from 'zod'
 import { authenticate } from './authenticate'
 import { findAllAdministrator } from './find-all'
+import { deleteAdministrator } from './delete'
 import { updateAdministrator } from './update'
 
 export async function administrator(app: FastifyInstance) {
@@ -91,5 +94,26 @@ export async function administrator(app: FastifyInstance) {
       },
     },
     updateAdministrator,
+  )
+
+  routes.delete(
+    '/administrator/:id',
+    {
+      schema: {
+        tags: ['administrator'],
+        summary: 'Delete an administrator',
+        description:
+          'Deletes an administrator. An invalid id responds with 400. An unknown id responds with 404. A missing or invalid token responds with 401.',
+        params: idParamSchema,
+        response: {
+          204: z.null(),
+          400: administratorIdValidationErrorResponseSchema,
+          401: unauthorizedResponseSchema,
+          404: notFoundErrorResponseSchema,
+          500: internalErrorResponseSchema,
+        },
+      },
+    },
+    deleteAdministrator,
   )
 }

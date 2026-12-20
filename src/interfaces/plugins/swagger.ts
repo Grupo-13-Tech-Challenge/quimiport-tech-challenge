@@ -16,7 +16,7 @@ export const swagger = fp(async function swagger(app: FastifyInstance) {
       tags: [
         {
           name: 'administrator',
-          description: 'Authenticate, list, and update administrators',
+          description: 'Authenticate, list, update, and delete administrators',
         },
         {
           name: 'chemical-product',

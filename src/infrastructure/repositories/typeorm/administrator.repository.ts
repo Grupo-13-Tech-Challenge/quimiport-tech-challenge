@@ -40,4 +40,8 @@ export class AdministratorRepository implements IAdministratorRepository {
   async update(administrator: IAdministrator): Promise<IAdministrator> {
     return this.repository.save(administrator)
   }
+
+  async delete(id: string): Promise<void> {
+    await this.repository.delete(id)
+  }
 }
