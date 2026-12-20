@@ -6,4 +6,5 @@ export interface IAdministratorRepository {
   findByEmail(email: string): Promise<IAdministrator | null>
   findByLogin(login: string): Promise<IAdministrator | null>
   update(administrator: IAdministrator): Promise<IAdministrator>
+  delete(id: string): Promise<void>
 }

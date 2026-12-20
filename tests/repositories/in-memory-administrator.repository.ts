@@ -27,4 +27,8 @@ export class InMemoryAdministratorRepository implements IAdministratorRepository
 
     return administrator
   }
+
+  async delete(id: string): Promise<void> {
+    this.items = this.items.filter((item) => item.id !== id)
+  }
 }
