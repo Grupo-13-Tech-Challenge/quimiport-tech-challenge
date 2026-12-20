@@ -17,6 +17,10 @@ export class InMemoryOperatorRepository implements IOperatorRepository {
     return operators.slice((page - 1) * limit, page * limit)
   }
 
+  async findById(id: string): Promise<IOperator | null> {
+    return this.items.find((item) => item.id === id) ?? null
+  }
+
   async findByEmail(email: string): Promise<IOperator | null> {
     return this.items.find((item) => item.email === email) ?? null
   }
@@ -34,5 +38,13 @@ export class InMemoryOperatorRepository implements IOperatorRepository {
     this.items.push(created)
 
     return created
+  }
+
+  async update(operator: IOperator): Promise<IOperator> {
+    const index = this.items.findIndex((item) => item.id === operator.id)
+
+    this.items[index] = operator
+
+    return operator
   }
 }
