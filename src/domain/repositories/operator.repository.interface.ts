@@ -7,4 +7,5 @@ export interface IOperatorRepository {
   findByLogin(login: string): Promise<IOperator | null>
   create(operator: IOperator): Promise<IOperator>
   update(operator: IOperator): Promise<IOperator>
+  delete(id: string): Promise<void>
 }
