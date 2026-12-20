@@ -3,9 +3,15 @@ import {
   forbiddenResponseSchema,
   internalErrorResponseSchema,
   notFoundErrorResponseSchema,
+  invalidCredentialsResponseSchema,
   operatorConflictResponseSchema,
   unauthorizedResponseSchema,
 } from '@/interfaces/dtos/api-response.dto'
+import {
+  accessTokenResponseSchema,
+  authenticationValidationErrorResponseSchema,
+} from '@/interfaces/dtos/authenticate-administrator.dto'
+import { authenticateOperatorBodySchema } from '@/interfaces/dtos/authenticate-operator.dto'
 import {
   createOperatorBodySchema,
   createOperatorValidationErrorResponseSchema,
@@ -24,6 +30,7 @@ import { UserRole } from '@/domain/enums/user-role.enum'
 import { authorizeRoles } from '@/interfaces/middlewares/authorize-roles'
 import type { ZodTypeProvider } from 'fastify-type-provider-zod'
 import type { FastifyInstance } from 'fastify'
+import { authenticateOperator } from './authenticate'
 import { createOperator } from './create'
 import { findAllOperator } from './find-all'
 import { updateOperator } from './update'
@@ -96,5 +103,25 @@ export async function operator(app: FastifyInstance) {
       },
     },
     updateOperator,
+  )
+
+  routes.post(
+    '/operator/authenticate',
+    {
+      schema: {
+        tags: ['operator'],
+        summary: 'Authenticate an operator',
+        description:
+          'Checks the login and password of an operator. The response contains an access token that expires in 30 minutes and never returns the password. Invalid credentials respond with 401.',
+        body: authenticateOperatorBodySchema,
+        response: {
+          200: accessTokenResponseSchema,
+          400: authenticationValidationErrorResponseSchema,
+          401: invalidCredentialsResponseSchema,
+          500: internalErrorResponseSchema,
+        },
+      },
+    },
+    authenticateOperator,
   )
 }
