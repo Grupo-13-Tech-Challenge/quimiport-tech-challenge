@@ -1,3 +1,4 @@
+import { paginationQuerySchema } from '@/interfaces/dtos/http.dto'
 import { z } from 'zod'
 
 const responseDate = z.union([z.iso.datetime(), z.date()]).nullish()
@@ -11,6 +12,18 @@ const operatorExample = {
   updatedAt: '2026-12-19T22:00:00.000Z',
 }
 
+export const operatorListQuerySchema = paginationQuerySchema
+  .extend({
+    login: z
+      .string()
+      .trim()
+      .min(1, { message: 'Login is required' })
+      .optional(),
+  })
+  .meta({
+    examples: [{ page: 1, limit: 10, login: 'operador' }],
+  })
+
 export const operatorResponseSchema = z
   .object({
     id: z.uuid(),
@@ -23,3 +36,7 @@ export const operatorResponseSchema = z
   .meta({
     examples: [operatorExample],
   })
+
+export const operatorListResponseSchema = z.array(operatorResponseSchema).meta({
+  examples: [[operatorExample]],
+})

@@ -11,6 +11,15 @@ export class OperatorRepository implements IOperatorRepository {
     this.repository = appDataSource.getRepository(Operator)
   }
 
+  findAll(page: number, limit: number, login?: string): Promise<IOperator[]> {
+    return this.repository.find({
+      where: login ? { login } : {},
+      skip: (page - 1) * limit,
+      take: limit,
+      order: { createdAt: 'ASC' },
+    })
+  }
+
   async findByEmail(email: string): Promise<IOperator | null> {
     return this.repository.findOne({
       where: { email },

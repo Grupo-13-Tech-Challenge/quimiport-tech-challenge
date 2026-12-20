@@ -5,6 +5,18 @@ import type { IOperatorRepository } from '@/domain/repositories/operator.reposit
 export class InMemoryOperatorRepository implements IOperatorRepository {
   public items: IOperator[] = []
 
+  async findAll(
+    page: number,
+    limit: number,
+    login?: string,
+  ): Promise<IOperator[]> {
+    const operators = login
+      ? this.items.filter((item) => item.login === login)
+      : this.items
+
+    return operators.slice((page - 1) * limit, page * limit)
+  }
+
   async findByEmail(email: string): Promise<IOperator | null> {
     return this.items.find((item) => item.email === email) ?? null
   }
