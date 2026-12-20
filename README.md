@@ -130,6 +130,12 @@ Na API esses status são `REGISTERED`, `UNDER_ANALYSIS`, `UNDER_INSPECTION`, `RE
 | PUT | `/administrator/:id` | Atualizar nome e e-mail de um administrador. A senha não é alterada nem retornada |
 | DELETE | `/administrator/:id` | Excluir um administrador |
 
+### Operadores
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| POST | `/operator` | Cadastrar operador. Somente administrador. A senha não é retornada |
+
 Os caminhos da API ficam em inglês, no mesmo padrão de `chemical-product` e `inactivate`.
 
 ### Produtos químicos
@@ -158,7 +164,7 @@ Os caminhos da API ficam em inglês, no mesmo padrão de `chemical-product` e `i
 
 O projeto utiliza PostgreSQL como banco de dados relacional, com TypeORM e o driver `pg` para integração com a aplicação.
 
-O arquivo `script.sql` cria as tabelas `chemical_product`, `technical_responsible`, `chemical_cargo`, `cargo_document` e `administrator`, com as chaves estrangeiras da carga para o produto e para o responsável técnico, e do documento para a carga. O status do produto e o status da carga são enums no banco. O arquivo `seed.sql` insere um produto ativo, um responsável técnico, uma carga em inspeção com documento válido e o primeiro administrador. Não há cadastro público de administrador: esse usuário inicial entra só pelo seed. O login de desenvolvimento é `admin` e a senha é `admin123`. A senha fica armazenada com hash bcrypt e não aparece nas respostas da API.
+O arquivo `script.sql` cria as tabelas `chemical_product`, `technical_responsible`, `chemical_cargo`, `cargo_document`, `administrator` e `operator`, com as chaves estrangeiras da carga para o produto e para o responsável técnico, e do documento para a carga. O status do produto e o status da carga são enums no banco. O arquivo `seed.sql` insere um produto ativo, um responsável técnico, uma carga em inspeção com documento válido e o primeiro administrador. Não há cadastro público de administrador: esse usuário inicial entra só pelo seed. O login de desenvolvimento é `admin` e a senha é `admin123`. A senha fica armazenada com hash bcrypt e não aparece nas respostas da API.
 
 ## Instalação e execução
 

@@ -4,6 +4,10 @@ import bcrypt from 'bcryptjs'
 const SALT_ROUNDS = 10
 
 export class BcryptPasswordHasher implements IPasswordHasher {
+  hash(password: string): Promise<string> {
+    return hashPassword(password)
+  }
+
   compare(password: string, storedPassword: string): Promise<boolean> {
     return comparePassword(password, storedPassword)
   }

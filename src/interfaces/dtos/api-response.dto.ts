@@ -217,6 +217,23 @@ export const emailAlreadyInUseResponseSchema = messageResponse(
   'Email is already in use',
 )
 
+export const loginAlreadyInUseResponseSchema = messageResponse(
+  'Login is already in use',
+)
+
+export const forbiddenResponseSchema = messageResponse('Forbidden')
+
+export const operatorConflictResponseSchema = z
+  .object({
+    message: z.string(),
+  })
+  .meta({
+    examples: [
+      { message: 'Email is already in use' },
+      { message: 'Login is already in use' },
+    ],
+  })
+
 export const missingDocumentationResponseSchema = messageResponse(
   'Cargo cannot be released without valid required documentation',
 )
