@@ -1,16 +1,12 @@
 import { makeFindChemicalCargoUseCase } from '@/infrastructure/factories/make-find-chemical-cargo-use-case'
+import { idParamSchema } from '@/interfaces/dtos/http.dto'
 import type { FastifyReply, FastifyRequest } from 'fastify'
-import { z } from 'zod'
 
 export async function findChemicalCargo(
   request: FastifyRequest,
   reply: FastifyReply,
 ) {
-  const registerParamsSchema = z.object({
-    id: z.string().trim().min(1, { message: 'Id is required' }),
-  })
-
-  const { id } = registerParamsSchema.parse(request.params)
+  const { id } = idParamSchema.parse(request.params)
 
   const findCargoUseCase = makeFindChemicalCargoUseCase()
 

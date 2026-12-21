@@ -1,17 +1,13 @@
 import { makeUpdateChemicalCargoStatusUseCase } from '@/infrastructure/factories/make-update-chemical-cargo-status-use-case'
+import { idParamSchema } from '@/interfaces/dtos/http.dto'
 import { updateChemicalCargoStatusBodySchema } from '@/interfaces/dtos/update-chemical-cargo-status.dto'
 import type { FastifyReply, FastifyRequest } from 'fastify'
-import { z } from 'zod'
 
 export async function updateStatus(
   request: FastifyRequest,
   reply: FastifyReply,
 ) {
-  const paramsSchema = z.object({
-    id: z.string().trim().min(1, { message: 'Id is required' }),
-  })
-
-  const { id } = paramsSchema.parse(request.params)
+  const { id } = idParamSchema.parse(request.params)
   const { status } = updateChemicalCargoStatusBodySchema.parse(request.body)
 
   const updateChemicalCargoStatusUseCase =

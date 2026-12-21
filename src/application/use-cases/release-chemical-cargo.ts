@@ -4,16 +4,11 @@ import { MissingRequiredDocumentationError } from '@/domain/errors/missing-requi
 import type { IChemicalCargo } from '@/domain/models/chemical-cargo.interface'
 import type { IChemicalCargoRepository } from '@/domain/repositories/chemical-cargo.repository.interface'
 import { assertCanRelease } from '@/domain/services/cargo-status-transition'
-import { z } from 'zod'
 
 export class ReleaseChemicalCargoUseCase {
   constructor(private chemicalCargoRepository: IChemicalCargoRepository) {}
 
   async handler(id: string): Promise<IChemicalCargo> {
-    if (!z.uuid().safeParse(id).success) {
-      throw new ResourceNotFoundError()
-    }
-
     const chemicalCargo = await this.chemicalCargoRepository.findById(id)
 
     if (!chemicalCargo) throw new ResourceNotFoundError()

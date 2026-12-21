@@ -1,3 +1,4 @@
+import { ProductStatus } from '@/domain/enums/product-status.enum'
 import { z } from 'zod'
 
 export const createChemicalProductBodySchema = z
@@ -8,6 +9,14 @@ export const createChemicalProductBodySchema = z
     onuNumber: z.string(),
     riskClass: z.string().trim().min(1, { message: 'Risk class is required' }),
     compatibilityGroup: z.string(),
+    productStatus: z
+      .enum(ProductStatus, {
+        message: 'Product status must be ACTIVE or INACTIVE',
+      })
+      .default(ProductStatus.ACTIVE)
+      .refine((status) => status === ProductStatus.ACTIVE, {
+        message: 'Chemical product must be created with status ACTIVE',
+      }),
   })
   .meta({
     examples: [
@@ -19,6 +28,7 @@ export const createChemicalProductBodySchema = z
         onuNumber: '1230',
         riskClass: '3',
         compatibilityGroup: 'Álcoois inflamáveis',
+        productStatus: ProductStatus.ACTIVE,
       },
     ],
   })

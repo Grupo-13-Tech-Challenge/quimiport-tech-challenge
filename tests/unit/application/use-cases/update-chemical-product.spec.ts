@@ -62,14 +62,6 @@ describe('UpdateChemicalProductUseCase', () => {
     )
   })
 
-  it('should throw ResourceNotFoundError when id is not a valid uuid', async () => {
-    const data = makeUpdateChemicalProductBody()
-
-    await expect(sut.handler('abc', data)).rejects.toBeInstanceOf(
-      ResourceNotFoundError,
-    )
-  })
-
   it('should block chemical product update without a name', () => {
     const product = makeChemicalProduct()
     chemicalProductRepository.items.push(product)

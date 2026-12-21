@@ -164,6 +164,14 @@ export const productValidationErrorResponseSchema = z
         error: [
           { message: 'Name is required', path: ['name'] },
           { message: 'Risk class is required', path: ['riskClass'] },
+          {
+            message: 'Product status must be ACTIVE or INACTIVE',
+            path: ['productStatus'],
+          },
+          {
+            message: 'Chemical product must be created with status ACTIVE',
+            path: ['productStatus'],
+          },
         ],
       },
     ],
@@ -198,6 +206,35 @@ export const reasonValidationErrorResponseSchema = z
   })
 
 export const notFoundErrorResponseSchema = messageResponse('Resource not found')
+
+export const invalidCredentialsResponseSchema = messageResponse(
+  'Invalid credentials',
+)
+
+export const unauthorizedResponseSchema = messageResponse('Unauthorized')
+
+export const emailAlreadyInUseResponseSchema = messageResponse(
+  'Email is already in use',
+)
+
+export const loginAlreadyInUseResponseSchema = messageResponse(
+  'Login is already in use',
+)
+
+export const forbiddenResponseSchema = messageResponse('Forbidden')
+
+export const operatorConflictResponseSchema = z
+  .object({
+    message: z.string(),
+  })
+  .meta({
+    examples: [
+      { message: 'Email is already in use' },
+      { message: 'Login is already in use' },
+    ],
+  })
+
+export const dispatcherConflictResponseSchema = operatorConflictResponseSchema
 
 export const missingDocumentationResponseSchema = messageResponse(
   'Cargo cannot be released without valid required documentation',

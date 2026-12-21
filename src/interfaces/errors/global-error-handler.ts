@@ -21,6 +21,15 @@ export const errorHandlerMap: ErrorHandlerMap = {
   ResourceNotFoundError: (error, __, reply) => {
     return reply.status(404).send({ message: error.message })
   },
+  InvalidCredentialsError: (error, __, reply) => {
+    return reply.status(401).send({ message: error.message })
+  },
+  EmailAlreadyInUseError: (error, __, reply) => {
+    return reply.status(409).send({ message: error.message })
+  },
+  LoginAlreadyInUseError: (error, __, reply) => {
+    return reply.status(409).send({ message: error.message })
+  },
   InvalidStatusTransitionError: (error, __, reply) => {
     return reply.status(409).send({ message: error.message })
   },
@@ -28,6 +37,9 @@ export const errorHandlerMap: ErrorHandlerMap = {
     return reply.status(409).send({ message: error.message })
   },
   InactiveProductError: (error, __, reply) => {
+    return reply.status(409).send({ message: error.message })
+  },
+  ProductMustBeCreatedActiveError: (error, __, reply) => {
     return reply.status(409).send({ message: error.message })
   },
 }
