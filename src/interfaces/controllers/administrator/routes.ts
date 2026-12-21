@@ -3,8 +3,10 @@ import {
   administratorListResponseSchema,
   administratorResponseSchema,
 } from '@/interfaces/dtos/administrator.dto'
+import { UserRole } from '@/domain/enums/user-role.enum'
 import {
   emailAlreadyInUseResponseSchema,
+  forbiddenResponseSchema,
   internalErrorResponseSchema,
   invalidCredentialsResponseSchema,
   notFoundErrorResponseSchema,
@@ -19,6 +21,7 @@ import {
   idParamSchema,
   paginationQuerySchema,
 } from '@/interfaces/dtos/http.dto'
+import { authorizeRoles } from '@/interfaces/middlewares/authorize-roles'
 import {
   updateAdministratorBodySchema,
   updateAdministratorValidationErrorResponseSchema,
@@ -76,17 +79,19 @@ export async function administrator(app: FastifyInstance) {
   routes.put(
     '/administrator/:id',
     {
+      preHandler: authorizeRoles(UserRole.ADMINISTRATOR),
       schema: {
         tags: ['administrator'],
         summary: 'Update an administrator',
         description:
-          'Updates the administrator name and email. Login and password stay unchanged, and the password is never returned. An invalid id responds with 400. An unknown id responds with 404. An email already used by another administrator responds with 409. A missing or invalid token responds with 401.',
+          'Updates the administrator name and email. Login and password stay unchanged, and the password is never returned. Only an administrator can update an administrator. An invalid id responds with 400. An unknown id responds with 404. An email already used by another administrator responds with 409. A missing or invalid token responds with 401. Another authenticated role responds with 403.',
         params: idParamSchema,
         body: updateAdministratorBodySchema,
         response: {
           200: administratorResponseSchema,
           400: updateAdministratorValidationErrorResponseSchema,
           401: unauthorizedResponseSchema,
+          403: forbiddenResponseSchema,
           404: notFoundErrorResponseSchema,
           409: emailAlreadyInUseResponseSchema,
           500: internalErrorResponseSchema,
@@ -99,16 +104,18 @@ export async function administrator(app: FastifyInstance) {
   routes.delete(
     '/administrator/:id',
     {
+      preHandler: authorizeRoles(UserRole.ADMINISTRATOR),
       schema: {
         tags: ['administrator'],
         summary: 'Delete an administrator',
         description:
-          'Deletes an administrator. An invalid id responds with 400. An unknown id responds with 404. A missing or invalid token responds with 401.',
+          'Deletes an administrator. Only an administrator can delete an administrator. An invalid id responds with 400. An unknown id responds with 404. A missing or invalid token responds with 401. Another authenticated role responds with 403.',
         params: idParamSchema,
         response: {
           204: z.null(),
           400: administratorIdValidationErrorResponseSchema,
           401: unauthorizedResponseSchema,
+          403: forbiddenResponseSchema,
           404: notFoundErrorResponseSchema,
           500: internalErrorResponseSchema,
         },

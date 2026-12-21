@@ -28,6 +28,8 @@ A aplicação busca centralizar as informações dos produtos e das cargas, perm
 - **TypeORM:** mapeamento objeto-relacional.
 - **pg:** driver de conexão com PostgreSQL.
 - **Zod:** validação de dados.
+- **JWT (`@fastify/jwt`):** token de acesso. Expira em 30 minutos e carrega o perfil do usuário.
+- **bcryptjs:** hash da senha. A senha não fica em texto puro e não volta nas respostas.
 - **Vitest:** testes automatizados.
 - **tsx:** execução do TypeScript durante o desenvolvimento.
 - **tsup:** compilação da aplicação.
@@ -119,6 +121,20 @@ Os status previstos para o gerenciamento das cargas químicas são:
 
 Na API esses status são `REGISTERED`, `UNDER_ANALYSIS`, `UNDER_INSPECTION`, `RELEASED`, `BLOCKED`, `IN_TRANSIT`, `COMPLETED` e `CANCELED`. A carga nasce `REGISTERED`. A tabela de transições permitidas e proibidas está em [`docs/06-diagramas/fluxo-status-carga/README.md`](docs/06-diagramas/fluxo-status-carga/README.md).
 
+## O que já existia e o que entrou nesta fase
+
+A Fase 2 entregou a API de produtos químicos e cargas químicas: cadastro, consulta, inativação, registro de carga, mudança de status, bloqueio, liberação, cancelamento, persistência em PostgreSQL, Docker, Swagger, testes automatizados e a pipeline. As regras de status dessa fase continuam valendo, e a API continua responsável por validá-las.
+
+A Fase 3 acrescenta os perfis administrador, operador e despachante, a autenticação e a autorização. Não há cadastro público de administrador: o primeiro usuário entra pelo `seed.sql`. O login de desenvolvimento é `admin` e a senha é `admin123`. A senha fica armazenada com hash bcrypt. O token é JWT, expira em 30 minutos e leva o perfil `ADMINISTRATOR`, `OPERATOR` ou `DISPATCHER`.
+
+Fora das rotas de autenticação, toda rota exige um usuário autenticado. Sem token, ou com token inválido ou expirado, a resposta é `401`. A consulta (`GET`) de produtos e de cargas aceita administrador, operador e despachante. O cadastro e a alteração (`POST`, `PUT` e `PATCH`) de produtos e de cargas aceitam administrador ou operador. Um despachante nessas rotas recebe `403`. Esses códigos também estão descritos no Swagger.
+
+O cadastro, a edição e a exclusão de operador são exclusivos do administrador. O cadastro, a edição e a exclusão de despachante aceitam administrador ou operador. A edição e a exclusão de um administrador são exclusivas desse perfil. A listagem dos três perfis exige apenas um usuário autenticado.
+
+Os caminhos ficam em inglês, no mesmo padrão de `chemical-product` e `inactivate`. A paginação usa `page` e `limit`. O corpo usa `name`, `email`, `login` e `password`.
+
+A interface em React descrita no desafio desta fase não faz parte deste repositório. Este repositório é a API.
+
 ## Endpoints da API
 
 ### Administradores
@@ -127,8 +143,8 @@ Na API esses status são `REGISTERED`, `UNDER_ANALYSIS`, `UNDER_INSPECTION`, `RE
 |---|---|---|
 | POST | `/administrator/authenticate` | Autenticar administrador e receber o token de acesso. O token expira em 30 minutos |
 | GET | `/administrator` | Listar administradores. `page` começa em 1 e `limit` em 10. A senha não é retornada |
-| PUT | `/administrator/:id` | Atualizar nome e e-mail de um administrador. A senha não é alterada nem retornada |
-| DELETE | `/administrator/:id` | Excluir um administrador |
+| PUT | `/administrator/:id` | Atualizar nome e e-mail de um administrador. Somente administrador. A senha não é alterada nem retornada |
+| DELETE | `/administrator/:id` | Excluir um administrador. Somente administrador |
 
 ### Operadores
 
@@ -150,29 +166,31 @@ Na API esses status são `REGISTERED`, `UNDER_ANALYSIS`, `UNDER_INSPECTION`, `RE
 | DELETE | `/dispatcher/:id` | Excluir um despachante. Administrador ou operador |
 | POST | `/dispatcher/authenticate` | Autenticar despachante e receber o token de acesso. O token expira em 30 minutos |
 
-Os caminhos da API ficam em inglês, no mesmo padrão de `chemical-product` e `inactivate`.
-
 ### Produtos químicos
+
+A consulta aceita administrador, operador ou despachante. O cadastro, a atualização e a inativação aceitam administrador ou operador.
 
 | Método | Endpoint | Descrição |
 |---|---|---|
-| POST | `/chemical-product` | Cadastrar produto químico |
-| GET | `/chemical-product` | Listar produtos químicos |
-| GET | `/chemical-product/:id` | Consultar produto por ID |
-| PUT | `/chemical-product/:id` | Atualizar produto químico |
-| PATCH | `/chemical-product/:id/inactivate` | Inativar produto químico |
+| POST | `/chemical-product` | Cadastrar produto químico. Administrador ou operador |
+| GET | `/chemical-product` | Listar produtos químicos. Administrador, operador ou despachante |
+| GET | `/chemical-product/:id` | Consultar produto por ID. Administrador, operador ou despachante |
+| PUT | `/chemical-product/:id` | Atualizar produto químico. Administrador ou operador |
+| PATCH | `/chemical-product/:id/inactivate` | Inativar produto químico. Administrador ou operador |
 
 ### Cargas químicas
 
+A consulta aceita administrador, operador ou despachante. O registro e as mudanças de status aceitam administrador ou operador.
+
 | Método | Endpoint | Descrição |
 |---|---|---|
-| POST | `/chemical-cargo` | Cadastrar carga química |
-| GET | `/chemical-cargo` | Listar cargas químicas |
-| GET | `/chemical-cargo/:id` | Consultar carga por ID |
-| PATCH | `/chemical-cargo/:id/status` | Atualizar status da carga |
-| PATCH | `/chemical-cargo/:id/block` | Bloquear carga |
-| PATCH | `/chemical-cargo/:id/release` | Liberar carga |
-| PATCH | `/chemical-cargo/:id/cancel` | Cancelar carga |
+| POST | `/chemical-cargo` | Cadastrar carga química. Administrador ou operador |
+| GET | `/chemical-cargo` | Listar cargas químicas. Administrador, operador ou despachante |
+| GET | `/chemical-cargo/:id` | Consultar carga por ID. Administrador, operador ou despachante |
+| PATCH | `/chemical-cargo/:id/status` | Atualizar status da carga. Administrador ou operador |
+| PATCH | `/chemical-cargo/:id/block` | Bloquear carga. Administrador ou operador |
+| PATCH | `/chemical-cargo/:id/release` | Liberar carga. Administrador ou operador |
+| PATCH | `/chemical-cargo/:id/cancel` | Cancelar carga. Administrador ou operador |
 
 ## Banco de dados
 
@@ -275,6 +293,10 @@ Os testes devem validar os principais comportamentos e regras de negócio da apl
 - Atualização de status.
 - Transições permitidas e proibidas.
 - Bloqueio e cancelamento de cargas.
+- Autenticação de administrador, operador e despachante.
+- Hash da senha e ausência da senha nas listagens.
+- Expiração do token em 30 minutos.
+- Autorização por perfil, incluindo `401` sem token e `403` quando o perfil não pode alterar o recurso.
 
 A cobertura efetiva depende dos testes implementados no diretório `tests/`.
 
@@ -339,4 +361,4 @@ O vídeo da Fase 2 está em [Google Drive](https://drive.google.com/drive/folder
 
 **FIAP — Pós Tech**  
 **Curso:** Full Stack Development  
-**Tech Challenge:** Fase 2
+**Tech Challenge:** Fase 3

@@ -31,12 +31,12 @@ export const swagger = fp(async function swagger(app: FastifyInstance) {
         {
           name: 'chemical-product',
           description:
-            'Create, update, query, and deactivate chemical products',
+            'Create, update, query, and deactivate chemical products. Reads accept an administrator, an operator, or a dispatcher. Writes accept an administrator or an operator.',
         },
         {
           name: 'chemical-cargo',
           description:
-            'Register, query, update status, release, block, and cancel chemical cargo',
+            'Register, query, update status, release, block, and cancel chemical cargo. Reads accept an administrator, an operator, or a dispatcher. Writes accept an administrator or an operator.',
         },
       ],
     },
