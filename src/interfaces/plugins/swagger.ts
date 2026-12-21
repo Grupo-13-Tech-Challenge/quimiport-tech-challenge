@@ -25,7 +25,8 @@ export const swagger = fp(async function swagger(app: FastifyInstance) {
         },
         {
           name: 'dispatcher',
-          description: 'Register a dispatcher',
+          description:
+            'Register, list, update, delete, and authenticate dispatchers',
         },
         {
           name: 'chemical-product',
