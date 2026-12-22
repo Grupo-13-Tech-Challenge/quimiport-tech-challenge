@@ -41,35 +41,30 @@ A aplicação busca centralizar as informações dos produtos e das cargas, perm
 
 ```text
 QUIMIPORT-TECH-CHALLENGE/
+├── backend/
+│   ├── src/
+│   │   ├── application/
+│   │   ├── domain/
+│   │   ├── env/
+│   │   ├── infrastructure/
+│   │   ├── interfaces/
+│   │   ├── shared/
+│   │   ├── app.ts
+│   │   └── server.ts
+│   ├── tests/
+│   ├── Dockerfile
+│   ├── package.json
+│   ├── script.sql
+│   ├── seed.sql
+│   ├── tsconfig.json
+│   └── vitest.config.ts
+├── frontend/
 ├── docs/
-├── src/
-│   ├── application/
-│   ├── domain/
-│   ├── env/
-│   ├── infrastructure/
-│   ├── interfaces/
-│   │   ├── controllers/
-│   │   ├── dtos/
-│   │   └── errors/
-│   ├── shared/
-│   ├── app.ts
-│   └── server.ts
-├── tests/
 ├── .env
 ├── .env.example
-├── .gitignore
-├── .prettierrc
-├── eslint.config.js
-├── package.json
-├── package-lock.json
-├── script.sql
-├── seed.sql
-├── Dockerfile
 ├── docker-compose.yml
 ├── prometheus.yml
 ├── .github/workflows/ci.yml
-├── tsconfig.json
-├── vitest.config.ts
 └── README.md
 ```
 
@@ -125,7 +120,7 @@ Na API esses status são `REGISTERED`, `UNDER_ANALYSIS`, `UNDER_INSPECTION`, `RE
 
 A Fase 2 entregou a API de produtos químicos e cargas químicas: cadastro, consulta, inativação, registro de carga, mudança de status, bloqueio, liberação, cancelamento, persistência em PostgreSQL, Docker, Swagger, testes automatizados e a pipeline. As regras de status dessa fase continuam valendo, e a API continua responsável por validá-las.
 
-A Fase 3 acrescenta os perfis administrador, operador e despachante, a autenticação e a autorização. Não há cadastro público de administrador: o primeiro usuário entra pelo `seed.sql`. O login de desenvolvimento é `admin` e a senha é `admin123`. A senha fica armazenada com hash bcrypt. O token é JWT, expira em 30 minutos e leva o perfil `ADMINISTRATOR`, `OPERATOR` ou `DISPATCHER`.
+A Fase 3 acrescenta os perfis administrador, operador e despachante, a autenticação e a autorização. Não há cadastro público de administrador: o primeiro usuário entra pelo `backend/seed.sql`. O login de desenvolvimento é `admin` e a senha é `admin123`. A senha fica armazenada com hash bcrypt. O token é JWT, expira em 30 minutos e leva o perfil `ADMINISTRATOR`, `OPERATOR` ou `DISPATCHER`.
 
 Fora das rotas de autenticação, toda rota exige um usuário autenticado. Sem token, ou com token inválido ou expirado, a resposta é `401`. A consulta (`GET`) de produtos e de cargas aceita administrador, operador e despachante. O cadastro e a alteração (`POST`, `PUT` e `PATCH`) de produtos e de cargas aceitam administrador ou operador. Um despachante nessas rotas recebe `403`. Esses códigos também estão descritos no Swagger.
 
@@ -133,7 +128,7 @@ O cadastro, a edição e a exclusão de operador são exclusivos do administrado
 
 Os caminhos ficam em inglês, no mesmo padrão de `chemical-product` e `inactivate`. A paginação usa `page` e `limit`. O corpo usa `name`, `email`, `login` e `password`.
 
-A interface em React descrita no desafio desta fase não faz parte deste repositório. Este repositório é a API.
+A interface em React desta fase fica em `frontend/`. A API fica em `backend/`.
 
 ## Endpoints da API
 
@@ -196,7 +191,7 @@ A consulta aceita administrador, operador ou despachante. O registro e as mudan�
 
 O projeto utiliza PostgreSQL como banco de dados relacional, com TypeORM e o driver `pg` para integração com a aplicação.
 
-O arquivo `script.sql` cria as tabelas `chemical_product`, `technical_responsible`, `chemical_cargo`, `cargo_document`, `administrator`, `operator` e `dispatcher`, com as chaves estrangeiras da carga para o produto e para o responsável técnico, e do documento para a carga. O status do produto e o status da carga são enums no banco. O arquivo `seed.sql` insere um produto ativo, um responsável técnico, uma carga em inspeção com documento válido e o primeiro administrador. Não há cadastro público de administrador: esse usuário inicial entra só pelo seed. O login de desenvolvimento é `admin` e a senha é `admin123`. A senha fica armazenada com hash bcrypt e não aparece nas respostas da API.
+O arquivo `backend/script.sql` cria as tabelas `chemical_product`, `technical_responsible`, `chemical_cargo`, `cargo_document`, `administrator`, `operator` e `dispatcher`, com as chaves estrangeiras da carga para o produto e para o responsável técnico, e do documento para a carga. O status do produto e o status da carga são enums no banco. O arquivo `backend/seed.sql` insere um produto ativo, um responsável técnico, uma carga em inspeção com documento válido e o primeiro administrador. Não há cadastro público de administrador: esse usuário inicial entra só pelo seed. O login de desenvolvimento é `admin` e a senha é `admin123`. A senha fica armazenada com hash bcrypt e não aparece nas respostas da API.
 
 ## Instalação e execução
 
@@ -213,15 +208,16 @@ git clone git@github.com:Grupo-13-Tech-Challenge/quimiport-tech-challenge.git
 cd quimiport-tech-challenge
 ```
 
-### 2. Instalar as dependências
+### 2. Instalar as dependências da API
 
 ```bash
+cd backend
 npm install
 ```
 
 ### 3. Configurar as variáveis de ambiente
 
-Copie `.env.example` para `.env`. A aplicação lê:
+Na raiz do repositório, copie `.env.example` para `.env`. O Compose lê esse arquivo, e a API também o encontra ao rodar dentro de `backend/`. A aplicação lê:
 
 | Variável | Uso |
 |---|---|
@@ -242,7 +238,7 @@ O arquivo `.env` não entra no Git. O exemplo traz só os valores de desenvolvim
 npm run start:dev
 ```
 
-Esse comando utiliza `tsx watch` para iniciar o servidor e acompanhar alterações nos arquivos durante o desenvolvimento.
+Execute esse comando dentro de `backend/`. Ele utiliza `tsx watch` para iniciar o servidor e acompanhar alterações nos arquivos durante o desenvolvimento.
 
 ### 5. Gerar o build
 
@@ -258,7 +254,7 @@ O comando utiliza `tsup` para gerar os arquivos compilados no diretório `build/
 npm start
 ```
 
-Execute esse comando após gerar o build e confirmar que o arquivo `build/server.js` foi produzido corretamente.
+Execute esse comando dentro de `backend/`, após gerar o build e confirmar que o arquivo `backend/build/server.js` foi produzido corretamente.
 
 ## Testes automatizados
 
@@ -267,6 +263,7 @@ O projeto utiliza Vitest para executar os testes automatizados.
 ### Executar os testes
 
 ```bash
+cd backend
 npm test
 ```
 
@@ -298,7 +295,7 @@ Os testes devem validar os principais comportamentos e regras de negócio da apl
 - Expiração do token em 30 minutos.
 - Autorização por perfil, incluindo `401` sem token e `403` quando o perfil não pode alterar o recurso.
 
-A cobertura efetiva depende dos testes implementados no diretório `tests/`.
+A cobertura efetiva depende dos testes implementados no diretório `backend/tests/`. Os comandos de teste, lint e formatação rodam dentro de `backend/`.
 
 ## Qualidade e padronização do código
 
@@ -328,7 +325,7 @@ O Fastify registra cada requisição. Cadastro de produto, inativação, registr
 
 Para subir o projeto basta o Docker. Não é preciso instalar Node.js nem PostgreSQL na máquina.
 
-O `Dockerfile` gera a imagem da API. O `docker-compose.yml` sobe a API, o PostgreSQL, o Prometheus e o Grafana. Na primeira criação do volume, o Postgres executa `script.sql` e `seed.sql`.
+O `backend/Dockerfile` gera a imagem da API. O `docker-compose.yml`, na raiz, sobe a API, o PostgreSQL, o Prometheus e o Grafana. Na primeira criação do volume, o Postgres executa `backend/script.sql` e `backend/seed.sql`.
 
 ```bash
 cp .env.example .env
@@ -343,7 +340,7 @@ docker compose down
 
 ## Integração contínua
 
-O workflow `.github/workflows/ci.yml` roda em push para `develop` e `master`, e em pull request. O job `Install, build and test` instala as dependências, faz o typecheck, gera o build e executa os testes. O job `Docker build and compose` valida o Compose, sobe a API com o Postgres e consulta `/docs`. Não há deploy nesta fase.
+O workflow `.github/workflows/ci.yml` roda em push para `develop` e `master`, e em pull request. O job `Install, build and test` entra em `backend/`, instala as dependências, faz o typecheck, gera o build e executa os testes. O job `Docker build and compose` continua na raiz: valida o Compose, sobe a API com o Postgres e consulta `/docs`. Não há deploy nesta fase.
 
 ## Vídeo demonstrativo
 
